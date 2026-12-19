@@ -1,0 +1,1360 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow, noarchive" />
+    <title>Neuro Care | Admin Console</title>
+    <script src="./config.js"></script>
+    <style>
+      :root {
+        color-scheme: light;
+        font-family:
+          Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+          "Segoe UI", sans-serif;
+        color: #172033;
+        background: #f3f6fa;
+        font-synthesis: none;
+        text-rendering: optimizeLegibility;
+        --line: #dce3eb;
+        --muted: #64748b;
+        --green: #0f766e;
+        --green-dark: #115e59;
+        --red: #b42332;
+        --shadow: 0 14px 36px rgba(27, 44, 66, 0.1);
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        min-width: 320px;
+        min-height: 100vh;
+        background:
+          radial-gradient(800px 400px at 10% -10%, #e1f4ef, transparent 70%),
+          linear-gradient(180deg, #f8fafc, #edf2f7);
+      }
+      button,
+      input,
+      select,
+      textarea {
+        font: inherit;
+      }
+      button {
+        cursor: pointer;
+      }
+      .topbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        min-height: 68px;
+        padding: 12px clamp(16px, 4vw, 48px);
+        color: #fff;
+        background: linear-gradient(110deg, #123744, #155e63);
+        box-shadow: 0 5px 18px rgba(15, 54, 65, 0.2);
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        color: inherit;
+        font-size: 15px;
+        font-weight: 800;
+        letter-spacing: 0.02em;
+        text-decoration: none;
+      }
+      .brand-mark {
+        display: grid;
+        width: 38px;
+        height: 38px;
+        place-items: center;
+        border: 1px solid rgba(255, 255, 255, 0.42);
+        border-radius: 12px;
+        background: linear-gradient(145deg, #fff, #dcece9);
+        color: #12565a;
+        box-shadow:
+          0 3px 0 rgba(5, 28, 38, 0.34),
+          inset 0 1px 0 #fff;
+      }
+      .topbar small {
+        color: #d2e6e5;
+        font-size: 12px;
+      }
+      main {
+        width: min(1180px, calc(100% - 32px));
+        margin: 32px auto 56px;
+      }
+      .card {
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        background: linear-gradient(145deg, #fff, #f8fafc);
+        box-shadow:
+          0 4px 0 #dce4ec,
+          var(--shadow),
+          inset 0 1px 0 #fff;
+      }
+      .login-card {
+        width: min(430px, 100%);
+        margin: clamp(24px, 9vh, 84px) auto;
+        padding: clamp(22px, 5vw, 36px);
+      }
+      .eyebrow {
+        color: var(--green);
+        font-size: 11px;
+        font-weight: 800;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+      }
+      h1,
+      h2,
+      h3,
+      p {
+        margin-top: 0;
+      }
+      h1 {
+        margin: 10px 0;
+        font-size: clamp(25px, 5vw, 32px);
+        letter-spacing: -0.035em;
+      }
+      h2 {
+        margin-bottom: 6px;
+        font-size: 22px;
+      }
+      .muted,
+      .sub {
+        color: var(--muted);
+        line-height: 1.6;
+      }
+      .field {
+        display: grid;
+        gap: 7px;
+        margin: 16px 0;
+      }
+      .field label {
+        font-size: 13px;
+        font-weight: 700;
+      }
+      input,
+      select,
+      textarea {
+        width: 100%;
+        min-height: 42px;
+        padding: 10px 12px;
+        border: 1px solid #cbd5e1;
+        border-radius: 10px;
+        background: #fff;
+        color: #172033;
+      }
+      textarea {
+        min-height: 90px;
+        resize: vertical;
+      }
+      input:focus,
+      select:focus,
+      textarea:focus {
+        border-color: #0f766e;
+        outline: 3px solid rgba(15, 118, 110, 0.14);
+      }
+      .btn {
+        display: inline-flex;
+        min-height: 40px;
+        align-items: center;
+        justify-content: center;
+        gap: 7px;
+        padding: 9px 13px;
+        border: 1px solid #d3dce6;
+        border-radius: 10px;
+        background: linear-gradient(145deg, #fff, #f1f5f9);
+        color: #25334b;
+        font-size: 13px;
+        font-weight: 700;
+        box-shadow: 0 2px 0 #dce3ea;
+        transition:
+          transform 0.18s ease,
+          box-shadow 0.18s ease,
+          background 0.18s ease;
+      }
+      .btn:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 4px 0 #dce3ea, 0 8px 15px rgba(30, 50, 70, 0.1);
+      }
+      .btn.primary {
+        border-color: #0f766e;
+        background: linear-gradient(135deg, #0f766e, #059669);
+        color: #fff;
+        box-shadow: 0 3px 0 #0b5b54;
+      }
+      .btn.danger {
+        color: var(--red);
+        border-color: #f3c9ce;
+        background: #fff7f7;
+      }
+      .btn:disabled {
+        cursor: wait;
+        opacity: 0.65;
+        transform: none;
+      }
+      .block {
+        width: 100%;
+      }
+      .notice {
+        margin: 12px 0;
+        padding: 11px 12px;
+        border: 1px solid #f3c9ce;
+        border-radius: 10px;
+        background: #fff5f5;
+        color: #9f1d2b;
+        font-size: 13px;
+      }
+      .notice.success {
+        border-color: #b8e4d1;
+        background: #f0fbf5;
+        color: #176345;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      .portal-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        margin-bottom: 18px;
+      }
+      .portal-head p {
+        margin: 4px 0 0;
+      }
+      .workspace {
+        display: grid;
+        grid-template-columns: 190px minmax(0, 1fr);
+        gap: 18px;
+        align-items: start;
+      }
+      .sidebar {
+        display: grid;
+        gap: 7px;
+        padding: 12px;
+        position: sticky;
+        top: 16px;
+      }
+      .tab {
+        width: 100%;
+        padding: 10px 12px;
+        border: 0;
+        border-radius: 9px;
+        background: transparent;
+        color: #475569;
+        font-weight: 700;
+        text-align: left;
+      }
+      .tab:hover,
+      .tab.active {
+        background: #e6f4f1;
+        color: #0f766e;
+      }
+      .panel {
+        min-width: 0;
+        padding: clamp(16px, 3vw, 26px);
+      }
+      .panel-head {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 14px;
+        margin-bottom: 18px;
+      }
+      .stats {
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 12px;
+        margin: 18px 0;
+      }
+      .stat {
+        padding: 15px;
+        border: 1px solid #e0e7ef;
+        border-radius: 13px;
+        background: linear-gradient(145deg, #fff, #f2f6fa);
+        box-shadow: 0 3px 0 #e4eaf0;
+      }
+      .stat b {
+        display: block;
+        color: #0f766e;
+        font-size: 25px;
+      }
+      .stat span {
+        color: var(--muted);
+        font-size: 12px;
+        font-weight: 650;
+      }
+      .toolbar {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 9px;
+        margin: 16px 0;
+      }
+      .toolbar input {
+        flex: 1 1 230px;
+      }
+      .toolbar select {
+        width: auto;
+        min-width: 145px;
+      }
+      .table-wrap {
+        overflow-x: auto;
+        border: 1px solid #e1e7ee;
+        border-radius: 12px;
+        background: #fff;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        text-align: left;
+        font-size: 13px;
+      }
+      th,
+      td {
+        padding: 11px 12px;
+        border-bottom: 1px solid #edf1f5;
+        vertical-align: top;
+      }
+      th {
+        background: #f5f8fb;
+        color: #475569;
+        font-size: 11px;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        white-space: nowrap;
+      }
+      td small {
+        display: block;
+        margin-top: 3px;
+        color: var(--muted);
+      }
+      tr:last-child td {
+        border-bottom: 0;
+      }
+      .chip {
+        display: inline-flex;
+        padding: 4px 8px;
+        border-radius: 999px;
+        background: #f1f5f9;
+        color: #475569;
+        font-size: 11px;
+        font-weight: 750;
+        white-space: nowrap;
+      }
+      .chip.approved,
+      .chip.completed {
+        background: #e7f7ef;
+        color: #176345;
+      }
+      .chip.pending,
+      .chip.submitted {
+        background: #fff5da;
+        color: #875b04;
+      }
+      .chip.rejected {
+        background: #fff0f1;
+        color: #a02231;
+      }
+      .empty {
+        padding: 30px 12px;
+        color: var(--muted);
+        text-align: center;
+      }
+      .box {
+        margin: 14px 0;
+        padding: 16px;
+        border: 1px solid #e1e7ee;
+        border-radius: 13px;
+        background: linear-gradient(145deg, #fff, #f8fafc);
+      }
+      .box h3 {
+        margin-bottom: 9px;
+        font-size: 16px;
+      }
+      .box p {
+        margin: 5px 0;
+        color: #475569;
+        font-size: 13px;
+      }
+      .box-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 12px;
+      }
+      .question-options {
+        margin: 8px 0 0;
+        padding-left: 22px;
+        color: #475569;
+        font-size: 13px;
+      }
+      .question-options li {
+        margin: 3px 0;
+      }
+      .detail-dialog {
+        width: min(900px, calc(100% - 24px));
+        max-height: 88vh;
+        padding: 0;
+        border: 1px solid #dbe3ec;
+        border-radius: 16px;
+        background: #f8fafc;
+        color: #172033;
+        box-shadow: 0 24px 80px rgba(15, 23, 42, 0.28);
+      }
+      .detail-dialog::backdrop {
+        background: rgba(15, 23, 42, 0.48);
+        backdrop-filter: blur(3px);
+      }
+      .dialog-head {
+        position: sticky;
+        top: 0;
+        z-index: 1;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 14px 18px;
+        border-bottom: 1px solid #e1e7ee;
+        background: rgba(255, 255, 255, 0.96);
+      }
+      .dialog-head h2 {
+        margin: 0;
+      }
+      .detail-content {
+        max-height: calc(88vh - 60px);
+        overflow: auto;
+        padding: 18px;
+      }
+      .info-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 9px;
+      }
+      .info-cell {
+        padding: 10px;
+        border: 1px solid #e2e8f0;
+        border-radius: 9px;
+        background: #fff;
+      }
+      .info-cell small,
+      .info-cell b {
+        display: block;
+      }
+      .info-cell small {
+        margin-bottom: 4px;
+        color: var(--muted);
+      }
+      .answer {
+        margin: 10px 0;
+        padding: 12px;
+        border: 1px solid #e1e7ee;
+        border-radius: 10px;
+        background: #fff;
+      }
+      .answer h4 {
+        margin: 0 0 8px;
+        font-size: 14px;
+      }
+      .answer li {
+        margin: 4px 0;
+      }
+      .answer .chosen {
+        color: #0f766e;
+        font-weight: 750;
+      }
+      .proof {
+        display: block;
+        max-width: min(100%, 560px);
+        max-height: 440px;
+        margin-top: 10px;
+        border: 1px solid #dbe3ec;
+        border-radius: 10px;
+        background: #fff;
+        object-fit: contain;
+      }
+      .form-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0 14px;
+      }
+      @media (max-width: 760px) {
+        main {
+          margin-top: 20px;
+        }
+        .workspace {
+          grid-template-columns: 1fr;
+        }
+        .sidebar {
+          position: static;
+          grid-template-columns: repeat(5, minmax(0, 1fr));
+          gap: 3px;
+          padding: 6px;
+        }
+        .tab {
+          padding: 9px 4px;
+          font-size: 11px;
+          text-align: center;
+        }
+        .stats {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+      @media (max-width: 480px) {
+        .topbar small {
+          display: none;
+        }
+        .portal-head {
+          align-items: flex-start;
+        }
+        .sidebar {
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+        .info-grid,
+        .form-grid {
+          grid-template-columns: 1fr;
+        }
+        .login-card {
+          margin-top: 28px;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          scroll-behavior: auto !important;
+          transition-duration: 0.01ms !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Neuro Care admin console">
+        <span class="brand-mark">N</span>
+        <span>Neuro Care <small>ADMIN CONSOLE</small></span>
+      </a>
+      <small>Private administrator access</small>
+    </header>
+    <main>
+      <section id="loginView" class="card login-card">
+        <div class="eyebrow">Admin only</div>
+        <h1>Administrator sign in</h1>
+        <p class="muted">
+          Access student records, payment reviews and test history.
+        </p>
+        <div id="loginNotice" class="notice" role="alert" hidden></div>
+        <form id="loginForm">
+          <div class="field">
+            <label for="username">Admin username</label>
+            <input id="username" name="username" autocomplete="username" required />
+          </div>
+          <div class="field">
+            <label for="password">Password</label>
+            <input
+              id="password"
+              name="password"
+              type="password"
+              autocomplete="current-password"
+              required
+            />
+          </div>
+          <button class="btn primary block" type="submit">Sign in securely</button>
+        </form>
+      </section>
+
+      <section id="portalView" hidden>
+        <div class="portal-head">
+          <div>
+            <div class="eyebrow">Private admin workspace</div>
+            <h1>Student records</h1>
+            <p class="muted">Shared live data from the existing student portal.</p>
+          </div>
+          <button class="btn" id="logoutButton" type="button">Sign out</button>
+        </div>
+        <div id="portalNotice" class="notice" role="status" hidden></div>
+        <div class="workspace">
+          <nav class="card sidebar" aria-label="Admin sections">
+            <button class="tab active" data-tab="dashboard">Overview</button>
+            <button class="tab" data-tab="requests">Requests</button>
+            <button class="tab" data-tab="students">Students</button>
+            <button class="tab" data-tab="questions">Questions</button>
+            <button class="tab" data-tab="settings">Settings</button>
+          </nav>
+          <div class="card panel">
+            <section id="dashboardPane">
+              <div class="panel-head">
+                <div>
+                  <h2>Overview</h2>
+                  <p class="sub">Live registrations and test activity.</p>
+                </div>
+                <button class="btn" data-refresh type="button">Refresh</button>
+              </div>
+              <div id="stats" class="stats"></div>
+              <h3>Recent registrations</h3>
+              <div id="recentStudents"></div>
+            </section>
+            <section id="requestsPane" hidden>
+              <div class="panel-head">
+                <div>
+                  <h2>Payment requests</h2>
+                  <p class="sub">Review proof before approving a test.</p>
+                </div>
+                <button class="btn" data-refresh type="button">Refresh</button>
+              </div>
+              <div id="requestList"></div>
+            </section>
+            <section id="studentsPane" hidden>
+              <div class="panel-head">
+                <div>
+                  <h2>All students</h2>
+                  <p class="sub">Open a record to see answers, scores and payment proof.</p>
+                </div>
+                <button class="btn" id="exportButton" type="button">Export CSV</button>
+              </div>
+              <div class="toolbar">
+                <input id="studentSearch" placeholder="Search name, roll, email, mobile…" />
+                <select id="statusFilter" aria-label="Filter by status">
+                  <option value="all">All statuses</option>
+                  <option value="pending">Pending</option>
+                  <option value="approved">Approved</option>
+                  <option value="completed">Completed</option>
+                  <option value="rejected">Rejected</option>
+                </select>
+                <button class="btn" data-refresh type="button">Refresh</button>
+              </div>
+              <p class="sub">History retention follows the backend policy (currently 30 days).</p>
+              <div id="studentList"></div>
+            </section>
+            <section id="questionsPane" hidden>
+              <div class="panel-head">
+                <div>
+                  <h2>Question bank</h2>
+                  <p class="sub">Changes are saved to the shared test database.</p>
+                </div>
+                <select id="questionTest" aria-label="Choose test">
+                  <option value="neuro">Neuro Care Test</option>
+                  <option value="iq">IQ Test</option>
+                </select>
+              </div>
+              <div class="box">
+                <h3 id="questionFormTitle">Add question</h3>
+                <form id="questionForm">
+                  <input id="questionId" type="hidden" />
+                  <div class="field">
+                    <label for="questionText">Question</label>
+                    <textarea id="questionText" maxlength="600" required></textarea>
+                  </div>
+                  <div class="field">
+                    <label for="questionOptions">Options (one per line, 2–6)</label>
+                    <textarea id="questionOptions" required></textarea>
+                  </div>
+                  <div id="iqFields" class="field" hidden>
+                    <label for="correctOption">Correct option number (starting at 1)</label>
+                    <input id="correctOption" type="number" min="1" max="6" />
+                  </div>
+                  <div id="neuroFields" class="form-grid">
+                    <div class="field">
+                      <label for="questionWeights">Scores (comma-separated, 0–10)</label>
+                      <input id="questionWeights" placeholder="4,3,2,1" />
+                    </div>
+                    <div class="field">
+                      <label for="questionDomain">Category</label>
+                      <select id="questionDomain"></select>
+                    </div>
+                  </div>
+                  <div class="box-actions">
+                    <button class="btn primary" type="submit">Save question</button>
+                    <button class="btn" id="cancelQuestion" type="button">Clear form</button>
+                    <button class="btn" id="bulkToggle" type="button">Bulk import</button>
+                  </div>
+                </form>
+              </div>
+              <form id="bulkForm" class="box" hidden>
+                <h3>Bulk import</h3>
+                <p>Paste questions using the format shown in the existing admin guide.</p>
+                <div class="field">
+                  <label for="bulkText">Question blocks</label>
+                  <textarea id="bulkText" rows="8" required></textarea>
+                </div>
+                <label><input id="replaceQuestions" type="checkbox" /> Replace existing questions for this test</label>
+                <div class="box-actions">
+                  <button class="btn primary" type="submit">Import questions</button>
+                  <button class="btn" id="cancelBulk" type="button">Cancel</button>
+                </div>
+              </form>
+              <div id="questionList"></div>
+            </section>
+            <section id="settingsPane" hidden>
+              <h2>Settings</h2>
+              <p class="sub">Manage public footer links and admin password.</p>
+              <form id="socialForm" class="box">
+                <h3>Social media links</h3>
+                <div class="form-grid">
+                  <div class="field"><label for="socialInstagram">Instagram</label><input id="socialInstagram" type="url" /></div>
+                  <div class="field"><label for="socialYoutube">YouTube</label><input id="socialYoutube" type="url" /></div>
+                  <div class="field"><label for="socialWhatsapp">WhatsApp URL</label><input id="socialWhatsapp" type="url" /></div>
+                  <div class="field"><label for="socialEmail">Email</label><input id="socialEmail" type="email" /></div>
+                </div>
+                <button class="btn primary" type="submit">Save links</button>
+              </form>
+              <form id="passwordForm" class="box">
+                <h3>Change admin password</h3>
+                <p>Use at least 12 characters. Changing it signs out other active admin sessions.</p>
+                <div class="field"><label for="currentPassword">Current password</label><input id="currentPassword" type="password" autocomplete="current-password" required /></div>
+                <div class="field"><label for="newPassword">New password</label><input id="newPassword" type="password" autocomplete="new-password" minlength="12" maxlength="64" required /></div>
+                <div class="field"><label for="confirmPassword">Confirm new password</label><input id="confirmPassword" type="password" autocomplete="new-password" minlength="12" maxlength="64" required /></div>
+                <button class="btn primary" type="submit">Change password</button>
+              </form>
+            </section>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <dialog id="studentDialog" class="detail-dialog">
+      <div class="dialog-head">
+        <h2>Student history</h2>
+        <button class="btn" id="closeDialog" type="button">Close</button>
+      </div>
+      <div id="studentDetail" class="detail-content"></div>
+    </dialog>
+
+    <script>
+      (() => {
+        "use strict";
+        const API_BASE = String(window.NCT_API_BASE_URL || "").replace(/\/+$/, "");
+        const TOKEN_KEY = "nct_admin_token";
+        const $ = (selector, root = document) => root.querySelector(selector);
+        const $$ = (selector, root = document) =>
+          Array.from(root.querySelectorAll(selector));
+        const esc = (value) =>
+          String(value == null ? "" : value).replace(
+            /[&<>"']/g,
+            (char) =>
+              ({
+                "&": "&amp;",
+                "<": "&lt;",
+                ">": "&gt;",
+                '"': "&quot;",
+                "'": "&#39;",
+              })[char],
+          );
+        const state = {
+          token: sessionStorage.getItem(TOKEN_KEY) || "",
+          tab: "dashboard",
+          summary: null,
+          students: [],
+          questions: [],
+          domains: {},
+          questionTest: "neuro",
+        };
+        let noticeTimer;
+
+        function notice(element, message, success = false) {
+          element.textContent = message;
+          element.className = "notice" + (success ? " success" : "");
+          element.hidden = !message;
+          clearTimeout(noticeTimer);
+          if (success) {
+            noticeTimer = setTimeout(() => {
+              element.hidden = true;
+            }, 4500);
+          }
+        }
+
+        async function api(path, options = {}) {
+          const headers = {};
+          if (options.body !== undefined)
+            headers["Content-Type"] = "application/json";
+          if (options.auth !== false && state.token)
+            headers.Authorization = "Bearer " + state.token;
+          let response;
+          try {
+            response = await fetch(API_BASE + path, {
+              method: options.method || "GET",
+              headers,
+              body:
+                options.body === undefined
+                  ? undefined
+                  : JSON.stringify(options.body),
+            });
+          } catch {
+            throw new Error(
+              "Cannot reach the server. Check your connection and backend URL.",
+            );
+          }
+          if (!response.ok) {
+            let payload = {};
+            try {
+              payload = await response.json();
+            } catch {}
+            if (response.status === 401 && options.auth !== false && state.token) {
+              state.token = "";
+              sessionStorage.removeItem(TOKEN_KEY);
+              showLogin("Admin session expired. Please sign in again.");
+            }
+            const error = new Error(payload.error || "Request failed.");
+            error.status = response.status;
+            throw error;
+          }
+          return options.raw ? response : response.json();
+        }
+
+        function showLogin(message = "") {
+          $("#portalView").hidden = true;
+          $("#loginView").hidden = false;
+          notice($("#loginNotice"), message);
+          $("#username").focus();
+        }
+
+        function showPortal() {
+          $("#loginView").hidden = true;
+          $("#portalView").hidden = false;
+          activateTab(state.tab);
+          loadCurrentTab().catch((error) =>
+            notice($("#portalNotice"), error.message),
+          );
+        }
+
+        function formatDate(value) {
+          if (!value) return "—";
+          const date = new Date(value);
+          return Number.isNaN(date.getTime()) ? "—" : date.toLocaleString();
+        }
+
+        function chip(value) {
+          const safe = String(value || "unknown");
+          const style =
+            safe === "approved" || safe === "completed"
+              ? safe
+              : safe === "pending" || safe === "submitted"
+                ? safe
+                : safe === "rejected"
+                  ? "rejected"
+                  : "";
+          return `<span class="chip ${style}">${esc(safe)}</span>`;
+        }
+
+        function studentTable(list, root) {
+          if (!list.length) {
+            root.innerHTML = '<div class="empty">No student records found.</div>';
+            return;
+          }
+          root.innerHTML = `<div class="table-wrap"><table>
+            <thead><tr><th>Roll</th><th>Student</th><th>Test</th><th>Status</th><th>Payment</th><th>Registered</th><th>Result</th><th></th></tr></thead>
+            <tbody>${list
+              .map(
+                (student) => `<tr>
+                  <td>${esc(student.roll)}</td>
+                  <td><b>${esc(student.fullName)}</b><small>${esc(student.mobile)} · ${esc(student.email)}</small></td>
+                  <td>${esc(student.testName)}</td>
+                  <td>${chip(student.status)}</td>
+                  <td>${chip(student.payment.status)}</td>
+                  <td>${esc(formatDate(student.createdAt))}</td>
+                  <td>${student.result ? `${esc(student.result.percent)}%<small>${esc(student.result.band)}</small>` : "—"}</td>
+                  <td><button class="btn" type="button" data-open-student="${esc(student.id)}">${student.payment.status === "submitted" ? "Review" : "View"}</button></td>
+                </tr>`,
+              )
+              .join("")}</tbody>
+          </table></div>`;
+        }
+
+        async function refreshData() {
+          const [summary, studentResponse] = await Promise.all([
+            api("/api/admin/summary"),
+            api("/api/admin/students"),
+          ]);
+          state.summary = summary;
+          state.students = studentResponse.students;
+        }
+
+        function renderStats() {
+          const counts = state.summary.counts;
+          const rows = [
+            ["Students", counts.total],
+            ["Pending", counts.pending],
+            ["Approved", counts.approved],
+            ["Completed", counts.completed],
+            ["Rejected", counts.rejected],
+          ];
+          $("#stats").innerHTML = rows
+            .map(
+              ([label, value]) =>
+                `<div class="stat"><b>${esc(value)}</b><span>${esc(label)}</span></div>`,
+            )
+            .join("");
+          studentTable(state.students.slice(0, 6), $("#recentStudents"));
+        }
+
+        function renderStudentFilter() {
+          const query = $("#studentSearch").value.trim().toLowerCase();
+          const status = $("#statusFilter").value;
+          const students = state.students.filter((student) => {
+            const matchesStatus = status === "all" || student.status === status;
+            const matchesQuery =
+              !query ||
+              [
+                student.fullName,
+                student.mobile,
+                student.email,
+                student.roll,
+                student.username,
+              ].some((value) => String(value || "").toLowerCase().includes(query));
+            return matchesStatus && matchesQuery;
+          });
+          studentTable(students, $("#studentList"));
+        }
+
+        async function loadQuestions() {
+          state.questionTest = $("#questionTest").value;
+          const response = await api(
+            "/api/admin/questions?test=" +
+              encodeURIComponent(state.questionTest),
+          );
+          state.questions = response.questions;
+          state.domains = response.domains;
+          $("#questionDomain").innerHTML = Object.entries(state.domains)
+            .map(([key, label]) => `<option value="${esc(key)}">${esc(label)}</option>`)
+            .join("");
+          $("#questionList").innerHTML = state.questions.length
+            ? state.questions
+                .map(
+                  (question, index) => `<article class="box">
+                    <div class="panel-head"><div><span class="eyebrow">Question ${index + 1}</span><h3>${esc(question.text)}</h3></div>
+                    <div class="box-actions"><button class="btn" type="button" data-edit-question="${esc(question.id)}">Edit</button><button class="btn danger" type="button" data-delete-question="${esc(question.id)}">Delete</button></div></div>
+                    <ol class="question-options">${question.options
+                      .map(
+                        (option, optionIndex) =>
+                          `<li>${esc(option)}${state.questionTest === "iq" && question.correct === optionIndex ? " · Correct answer" : ""}${state.questionTest === "neuro" && question.weights ? ` · Score ${esc(question.weights[optionIndex])}` : ""}</li>`,
+                      )
+                      .join("")}</ol>
+                    ${state.questionTest === "neuro" ? `<p>Category: ${esc(state.domains[question.domain] || question.domain || "General")}</p>` : ""}
+                  </article>`,
+                )
+                .join("")
+            : '<div class="empty">No questions configured for this test.</div>';
+        }
+
+        async function loadSettings() {
+          const response = await api("/api/admin/settings");
+          $("#socialInstagram").value = response.social.instagram || "";
+          $("#socialYoutube").value = response.social.youtube || "";
+          $("#socialWhatsapp").value = response.social.whatsapp || "";
+          $("#socialEmail").value = (response.social.email || "").replace(/^mailto:/i, "");
+        }
+
+        async function loadCurrentTab() {
+          notice($("#portalNotice"), "");
+          if (state.tab === "dashboard" || state.tab === "students" || state.tab === "requests") {
+            await refreshData();
+            if (state.tab === "dashboard") renderStats();
+            if (state.tab === "students") renderStudentFilter();
+            if (state.tab === "requests")
+              studentTable(
+                state.students.filter(
+                  (student) =>
+                    student.status === "pending" &&
+                    student.payment.status === "submitted",
+                ),
+                $("#requestList"),
+              );
+          } else if (state.tab === "questions") {
+            await loadQuestions();
+          } else if (state.tab === "settings") {
+            await loadSettings();
+          }
+        }
+
+        function activateTab(tab) {
+          state.tab = tab;
+          $$(".tab").forEach((button) =>
+            button.classList.toggle("active", button.dataset.tab === tab),
+          );
+          ["dashboard", "requests", "students", "questions", "settings"].forEach(
+            (section) => {
+              $("#" + section + "Pane").hidden = section !== tab;
+            },
+          );
+        }
+
+        async function openStudent(id) {
+          const response = await api(
+            "/api/admin/students/" + encodeURIComponent(id),
+          );
+          const student = response.student;
+          const result = response.result;
+          const payment = response.payment;
+          const proof =
+            payment &&
+            payment.proof &&
+            /^image\/(png|jpeg|webp)$/.test(payment.proof.mime)
+              ? `<img class="proof" src="data:${payment.proof.mime};base64,${payment.proof.data}" alt="Payment proof screenshot">`
+              : "";
+          const info = [
+            ["Email", student.email],
+            ["Mobile", student.mobile],
+            ["Username", student.username],
+            ["Registered", formatDate(student.createdAt)],
+            ["Terms accepted", formatDate(student.termsAcceptedAt)],
+            ["Terms version", student.termsVersion || "—"],
+            ["Test started", formatDate(student.startedAt)],
+            ["Submitted", formatDate(student.submittedAt)],
+            ["Answered", `${student.answeredCount} / ${student.totalQuestions}`],
+            ["Security auto-submit", student.securityAutoSubmitReason || (student.securityAutoSubmitted ? "Yes" : "No")],
+          ];
+          const actions = [];
+          if (student.status === "pending" && student.payment.status === "submitted") {
+            actions.push('<button class="btn primary" data-student-action="approve">Verify payment &amp; unlock test</button>');
+            actions.push('<button class="btn danger" data-student-action="reject-payment">Reject payment</button>');
+          } else if (student.status === "pending" && student.payment.status !== "submitted") {
+            actions.push('<button class="btn danger" data-student-action="reject">Reject request</button>');
+          }
+          if (student.status === "completed" || student.startedAt)
+            actions.push('<button class="btn" data-student-action="reset">Allow retake</button>');
+          actions.push('<button class="btn" data-student-action="password">Reset student password</button>');
+          actions.push('<button class="btn danger" data-student-action="delete">Delete student</button>');
+          const answers = response.items
+            .map(
+              (item) => `<article class="answer">
+                <h4>Q${esc(item.no)}. ${esc(item.text)}</h4>
+                <ol>${item.options
+                  .map((option, index) => {
+                    const chosen = item.chosen === index;
+                    const correct = student.test === "iq" && item.correct === index;
+                    return `<li class="${chosen ? "chosen" : ""}">${esc(option)}${chosen ? " · Student answer" : ""}${correct ? " · Correct answer" : ""}${student.test === "neuro" && item.weights ? ` · Score ${esc(item.weights[index])}` : ""}</li>`;
+                  })
+                  .join("")}</ol>
+              </article>`,
+            )
+            .join("");
+          $("#studentDetail").innerHTML = `
+            <div class="panel-head"><div><span class="eyebrow">${esc(student.roll)} · ${esc(student.testName)}</span><h2>${esc(student.fullName)}</h2></div>${chip(student.status)}</div>
+            <div class="info-grid">${info.map(([label, value]) => `<div class="info-cell"><small>${esc(label)}</small><b>${esc(value)}</b></div>`).join("")}</div>
+            <div class="box"><h3>Payment</h3><p>Fee: ₹${esc(payment ? payment.amount : "—")} · Status: ${chip(payment ? payment.status : "not_submitted")}</p><p>UTR: ${esc(payment && payment.utr ? payment.utr : "Not submitted")}</p>${proof}</div>
+            <div class="box"><h3>Test result</h3>${result ? `<p><b>${esc(result.percent)}%</b> · ${esc(result.band)} · ${esc(result.score)} / ${esc(result.max)}</p>` : "<p>Test not started or no result recorded yet.</p>"}</div>
+            <div class="box-actions">${actions.join("")}</div>
+            <h3>Answers (${response.items.length})</h3>${answers || '<p class="muted">No answers recorded.</p>'}`;
+          $("#studentDialog").dataset.studentId = student.id;
+          $("#studentDialog").showModal();
+        }
+
+        async function handleStudentAction(action) {
+          const id = $("#studentDialog").dataset.studentId;
+          if (!id) return;
+          let body;
+          if (action === "approve" || action === "reject-payment" || action === "reject") {
+            const labels = {
+              approve: "Verify payment and unlock this test?",
+              "reject-payment": "Reject the payment proof?",
+              reject: "Reject this student request?",
+            };
+            if (!window.confirm(labels[action])) return;
+          } else if (action === "reset") {
+            if (!window.confirm("Clear the previous answers and allow a retake?")) return;
+          } else if (action === "delete") {
+            if (!window.confirm("Permanently delete this student's account and history?")) return;
+          } else if (action === "password") {
+            const password = window.prompt("New student password (6–64 characters):");
+            if (password === null) return;
+            if (password.length < 6 || password.length > 64)
+              throw new Error("Student password must be 6–64 characters.");
+            body = { password };
+          }
+          const suffix =
+            action === "password"
+              ? "/password"
+              : action === "delete"
+                ? ""
+                : "/" + action;
+          await api("/api/admin/students/" + encodeURIComponent(id) + suffix, {
+            method: action === "delete" ? "DELETE" : "POST",
+            body,
+          });
+          notice($("#portalNotice"), "Student record updated.", true);
+          if (action === "delete") $("#studentDialog").close();
+          await refreshData();
+          if (state.tab === "dashboard") renderStats();
+          if (state.tab === "students") renderStudentFilter();
+          if (state.tab === "requests")
+            studentTable(
+              state.students.filter(
+                (student) =>
+                  student.status === "pending" &&
+                  student.payment.status === "submitted",
+              ),
+              $("#requestList"),
+            );
+          if (action !== "delete") await openStudent(id);
+        }
+
+        $("#loginForm").addEventListener("submit", async (event) => {
+          event.preventDefault();
+          const button = $('button[type="submit"]', event.currentTarget);
+          const original = button.textContent;
+          button.disabled = true;
+          button.textContent = "Signing in…";
+          notice($("#loginNotice"), "");
+          try {
+            const response = await api("/api/admin/login", {
+              method: "POST",
+              auth: false,
+              body: {
+                username: $("#username").value,
+                password: $("#password").value,
+              },
+            });
+            state.token = response.token;
+            sessionStorage.setItem(TOKEN_KEY, state.token);
+            if (response.mustChange) {
+              notice(
+                $("#loginNotice"),
+                "Admin password setup is required. Configure a new password in the backend environment.",
+              );
+              state.token = "";
+              sessionStorage.removeItem(TOKEN_KEY);
+              return;
+            }
+            $("#password").value = "";
+            showPortal();
+          } catch (error) {
+            notice($("#loginNotice"), error.message);
+          } finally {
+            button.disabled = false;
+            button.textContent = original;
+          }
+        });
+
+        $("#logoutButton").addEventListener("click", async () => {
+          try {
+            await api("/api/logout", { method: "POST" });
+          } catch (error) {
+            if (error.status !== 401) notice($("#portalNotice"), error.message);
+          }
+          state.token = "";
+          sessionStorage.removeItem(TOKEN_KEY);
+          showLogin("You have been signed out.");
+        });
+
+        $$(".tab").forEach((button) =>
+          button.addEventListener("click", () => {
+            activateTab(button.dataset.tab);
+            loadCurrentTab().catch((error) =>
+              notice($("#portalNotice"), error.message),
+            );
+          }),
+        );
+        $$("[data-refresh]").forEach((button) =>
+          button.addEventListener("click", () =>
+            loadCurrentTab().catch((error) =>
+              notice($("#portalNotice"), error.message),
+            ),
+          ),
+        );
+        $("#studentSearch").addEventListener("input", renderStudentFilter);
+        $("#statusFilter").addEventListener("change", renderStudentFilter);
+        document.addEventListener("click", (event) => {
+          const openButton = event.target.closest("[data-open-student]");
+          if (openButton)
+            openStudent(openButton.dataset.openStudent).catch((error) =>
+              notice($("#portalNotice"), error.message),
+            );
+          const editButton = event.target.closest("[data-edit-question]");
+          if (editButton) {
+            const question = state.questions.find(
+              (item) => item.id === editButton.dataset.editQuestion,
+            );
+            if (question) editQuestion(question);
+          }
+          const deleteButton = event.target.closest("[data-delete-question]");
+          if (deleteButton) {
+            deleteQuestion(deleteButton.dataset.deleteQuestion).catch((error) =>
+              notice($("#portalNotice"), error.message),
+            );
+          }
+        });
+        $("#closeDialog").addEventListener("click", () =>
+          $("#studentDialog").close(),
+        );
+        $("#studentDetail").addEventListener("click", (event) => {
+          const button = event.target.closest("[data-student-action]");
+          if (button)
+            handleStudentAction(button.dataset.studentAction).catch((error) =>
+              notice($("#portalNotice"), error.message),
+            );
+        });
+        $("#exportButton").addEventListener("click", async () => {
+          try {
+            const response = await api("/api/admin/export.csv", { raw: true });
+            const url = URL.createObjectURL(await response.blob());
+            const link = document.createElement("a");
+            link.href = url;
+            link.download = "neuro-care-students.csv";
+            link.click();
+            URL.revokeObjectURL(url);
+          } catch (error) {
+            notice($("#portalNotice"), error.message);
+          }
+        });
+
+        function clearQuestionForm() {
+          $("#questionId").value = "";
+          $("#questionText").value = "";
+          $("#questionOptions").value = "";
+          $("#correctOption").value = "";
+          $("#questionWeights").value = "";
+          $("#questionFormTitle").textContent = "Add question";
+        }
+        function editQuestion(question) {
+          $("#questionId").value = question.id;
+          $("#questionText").value = question.text;
+          $("#questionOptions").value = question.options.join("\n");
+          $("#correctOption").value =
+            question.correct == null ? "" : question.correct + 1;
+          $("#questionWeights").value = question.weights
+            ? question.weights.join(",")
+            : "";
+          if (question.domain) $("#questionDomain").value = question.domain;
+          $("#questionFormTitle").textContent = "Edit question";
+          $("#questionForm").scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+        $("#questionTest").addEventListener("change", () => {
+          clearQuestionForm();
+          const isIq = $("#questionTest").value === "iq";
+          $("#iqFields").hidden = !isIq;
+          $("#neuroFields").hidden = isIq;
+          loadQuestions().catch((error) =>
+            notice($("#portalNotice"), error.message),
+          );
+        });
+        $("#questionForm").addEventListener("submit", async (event) => {
+          event.preventDefault();
+          const isIq = $("#questionTest").value === "iq";
+          const options = $("#questionOptions").value
+            .split(/\r?\n/)
+            .map((option) => option.trim())
+            .filter(Boolean);
+          const body = {
+            text: $("#questionText").value,
+            options,
+          };
+          if (isIq) {
+            body.correct = Number($("#correctOption").value) - 1;
+          } else {
+            body.weights = $("#questionWeights").value
+              .split(",")
+              .map((weight) => Number(weight.trim()));
+            body.domain = $("#questionDomain").value;
+          }
+          const id = $("#questionId").value;
+          try {
+            await api(
+              id
+                ? "/api/admin/questions/" + encodeURIComponent(id)
+                : "/api/admin/questions",
+              {
+                method: id ? "PUT" : "POST",
+                body: id ? body : { ...body, test: state.questionTest },
+              },
+            );
+            clearQuestionForm();
+            notice($("#portalNotice"), "Question saved.", true);
+            await loadQuestions();
+          } catch (error) {
+            notice($("#portalNotice"), error.message);
+          }
+        });
+        async function deleteQuestion(id) {
+          if (!window.confirm("Delete this question for future tests?")) return;
+          await api("/api/admin/questions/" + encodeURIComponent(id), {
+            method: "DELETE",
+          });
+          notice($("#portalNotice"), "Question deleted.", true);
+          await loadQuestions();
+        }
+        $("#cancelQuestion").addEventListener("click", clearQuestionForm);
+        $("#bulkToggle").addEventListener("click", () => {
+          $("#bulkForm").hidden = !$("#bulkForm").hidden;
+        });
+        $("#cancelBulk").addEventListener("click", () => {
+          $("#bulkForm").hidden = true;
+          $("#bulkText").value = "";
+        });
+        $("#bulkForm").addEventListener("submit", async (event) => {
+          event.preventDefault();
+          if (
+            $("#replaceQuestions").checked &&
+            !window.confirm("Replace all existing questions for this test?")
+          )
+            return;
+          try {
+            await api("/api/admin/questions/import", {
+              method: "POST",
+              body: {
+                test: $("#questionTest").value,
+                text: $("#bulkText").value,
+                replace: $("#replaceQuestions").checked,
+              },
+            });
+            $("#bulkForm").reset();
+            $("#bulkForm").hidden = true;
+            notice($("#portalNotice"), "Questions imported.", true);
+            await loadQuestions();
+          } catch (error) {
+            notice($("#portalNotice"), error.message);
+          }
+        });
+        $("#socialForm").addEventListener("submit", async (event) => {
+          event.preventDefault();
+          try {
+            await api("/api/admin/settings", {
+              method: "PUT",
+              body: {
+                social: {
+                  instagram: $("#socialInstagram").value.trim(),
+                  youtube: $("#socialYoutube").value.trim(),
+                  whatsapp: $("#socialWhatsapp").value.trim(),
+                  email: $("#socialEmail").value.trim(),
+                },
+              },
+            });
+            notice($("#portalNotice"), "Footer links saved.", true);
+          } catch (error) {
+            notice($("#portalNotice"), error.message);
+          }
+        });
+        $("#passwordForm").addEventListener("submit", async (event) => {
+          event.preventDefault();
+          const next = $("#newPassword").value;
+          if (next !== $("#confirmPassword").value) {
+            notice($("#portalNotice"), "New passwords do not match.");
+            return;
+          }
+          if (next.length < 12 || next.length > 64) {
+            notice($("#portalNotice"), "Use a password between 12 and 64 characters.");
+            return;
+          }
+          try {
+            await api("/api/admin/password", {
+              method: "POST",
+              body: {
+                current: $("#currentPassword").value,
+                next,
+              },
+            });
+            state.token = "";
+            sessionStorage.removeItem(TOKEN_KEY);
+            $("#passwordForm").reset();
+            showLogin("Password changed. Sign in again with the new password.");
+          } catch (error) {
+            notice($("#portalNotice"), error.message);
+          }
+        });
+
+        if (state.token) showPortal();
+        else showLogin();
+      })();
+    </script>
+  </body>
+</html>
